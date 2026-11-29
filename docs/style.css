@@ -356,3 +356,17 @@ html:not(.js) .tabs [role='tab'][aria-selected='true'] { background: var(--surfa
 /* as imagens das abas têm proporções diferentes: o quadro segue cada uma, sem cortar */
 .tour-shot { aspect-ratio: auto; display: block; justify-self: start; width: fit-content; max-width: 100%; }
 .tour-shot img { width: auto; max-width: 100%; height: auto; max-height: min(640px, 72vh); object-fit: initial; }
+
+/* ---------- rodapé: quem fez ---------- */
+.foot { padding: 40px 0 48px; }
+.foot-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
+.maker { display: flex; align-items: center; gap: 16px; color: var(--ink); text-decoration: none; padding: 8px 18px 8px 8px; margin-left: -8px; border-radius: 999px; transition: background-color var(--quick) var(--ease); }
+.maker:hover { background: var(--sunken); }
+.maker img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line); transition: transform var(--slow) var(--ease); }
+.maker:hover img { transform: rotate(-4deg) scale(1.04); }
+.maker-text { display: flex; flex-direction: column; line-height: 1.35; }
+.maker-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.maker strong { font-size: 16px; }
+.maker-role { font-size: 14px; color: var(--muted); }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 14px; }
+@media (max-width: 640px) { .foot-grid { flex-direction: column; align-items: flex-start; } }
