@@ -352,3 +352,7 @@ html:not(.js) .tabs [role='tab'][aria-selected='true'] { background: var(--surfa
   .board .col[data-col='3'] { display: none; }
 }
 .card .meta { white-space: nowrap; }
+
+/* as imagens das abas têm proporções diferentes: o quadro segue cada uma, sem cortar */
+.tour-shot { aspect-ratio: auto; display: block; justify-self: start; width: fit-content; max-width: 100%; }
+.tour-shot img { width: auto; max-width: 100%; height: auto; max-height: min(640px, 72vh); object-fit: initial; }
