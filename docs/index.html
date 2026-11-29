@@ -1,167 +1,208 @@
 <!doctype html>
-<html lang="pt-BR" data-downloads="soon">
+<html lang="pt-BR" data-downloads="soon" data-type="software">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ritmo: planeje a semana, foque numa tarefa de cada vez</title>
-  <meta name="description" content="Backlog, sprint da semana e Pomodoro num lugar só. Planeje no computador, anote e foque no celular. Grátis para Windows e Android." />
+  <title>Ritmo: sprint da semana e Pomodoro para Windows e Android</title>
+  <meta name="description" content="App de tarefas para quem planeja a semana em sprints: backlog com epics, um quadro com uma coluna por dia e o Pomodoro de 25 minutos. Windows e Android." />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
   <meta name="theme-color" content="#0d7480" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ritmo" />
-  <meta property="og:description" content="Backlog, sprint da semana e Pomodoro num lugar só. Para Windows e Android." />
+  <meta property="og:site_name" content="Ritmo" />
+  <meta property="og:title" content="Ritmo: sprint da semana e Pomodoro" />
+  <meta property="og:description" content="Backlog com epics, um quadro por dia e o Pomodoro de 25 minutos. Windows e Android." />
   <meta property="og:image" content="https://ritmo.guilhermebarra.com/img/compartilhar.png" />
   <meta property="og:url" content="https://ritmo.guilhermebarra.com/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="top">
     <div class="wrap top-row">
       <a class="brand" href="#" aria-label="Ritmo, início">
-        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0d7480" /><path d="M5.6 18.6V12a6.4 6.4 0 0 1 12.8 0v6.6h-4V12a2.4 2.4 0 0 0-4.8 0v6.6z" fill="#fff" /></svg>
+        <svg class="brand-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0d7480" /><path d="M5.6 18.6V12a6.4 6.4 0 0 1 12.8 0v6.6h-4V12a2.4 2.4 0 0 0-4.8 0v6.6z" fill="#fff" /></svg>
         Ritmo
       </a>
       <nav class="top-nav" aria-label="Seções">
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#agentes">Agentes</a>
+        <a class="link" href="#tour">O app</a>
+        <a class="link" href="#agentes">Agentes</a>
         <a class="btn small when-open" href="#baixar">Baixar</a>
-        <button type="button" class="btn small when-soon" data-waitlist>Lista de espera</button>
+        <button type="button" class="btn small when-soon" data-waitlist>Entrar na lista</button>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero wrap">
-      <div class="hero-text">
-        <h1>Planeje a semana.<br />Faça o que está na frente.</h1>
-        <p class="lead">Backlog, sprint da semana e Pomodoro num lugar só. No computador você organiza; no celular você anota, conclui e foca.</p>
-        <div class="cta when-open">
-          <a class="btn primary" data-download="exe" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Baixar para Windows</a>
-          <a class="btn" data-download="apk" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Baixar para Android</a>
+  <main id="conteudo">
+    <!-- 1. A abertura: o produto de verdade, em HTML, para usar -->
+    <section class="hero" data-enter>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker mono">Windows e Android · em teste</p>
+          <h1 class="hero-title"><span class="w" style="--i:0">A</span> <span class="w" style="--i:1">semana</span> <span class="w" style="--i:2">em</span> <span class="w" style="--i:3">sprint,</span> <span class="w" style="--i:4">com</span> <span class="w" style="--i:5">o</span> <span class="w" style="--i:6">Pomodoro</span> <span class="w" style="--i:7">dentro.</span></h1>
+          <p class="lead">Ritmo é um app de tarefas para quem planeja a semana: backlog com epics, um quadro com uma coluna por dia e o timer de 25 minutos ao lado de cada tarefa.</p>
+          <div class="cta when-soon">
+            <button type="button" class="btn primary" data-waitlist>Entrar na lista de espera</button>
+            <a class="btn ghost" href="#tour">Ver o app</a>
+          </div>
+          <div class="cta when-open">
+            <a class="btn primary" data-download="exe" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Baixar para Windows</a>
+            <a class="btn ghost" data-download="apk" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Baixar para Android</a>
+          </div>
+          <p class="fine when-soon">O download abre em breve. A lista recebe um e-mail no dia.</p>
+          <p class="fine when-open" data-version>Grátis. Atualiza sozinho.</p>
         </div>
-        <p class="fine when-open" data-version>Grátis. Atualiza sozinho.</p>
-        <div class="cta when-soon">
-          <button type="button" class="btn primary" data-waitlist>Entrar na lista de espera</button>
+
+        <!-- O Quadro, vivo: marque uma tarefa, comece um pomodoro ou aperte N -->
+        <div class="app-frame" data-board role="region" aria-label="Demonstração do Quadro do Ritmo">
+          <div class="app-bar">
+            <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="app-title">Sprint 4</span>
+            <span class="app-progress" aria-live="polite"><span class="roll" data-done>1</span> de <span data-total>8</span> concluídas</span>
+            <button type="button" class="chip-btn" data-add>Nova tarefa <kbd>N</kbd></button>
+          </div>
+          <div class="board" data-columns>
+            <div class="col today" data-col="0">
+              <header><strong data-day="0">Hoje</strong><span class="mono load"><span data-load="0">3</span> de 8</span></header>
+              <ul class="cards">
+                <li class="card" data-est="2"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Concluir: Escrever o texto da página inicial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Escrever o texto da página inicial</span><span class="meta"><i class="epic" style="--c:#2f6fd0"></i>Lançamento do site<span class="dots" aria-hidden="true"><b class="on"></b><b></b></span></span><button type="button" class="play" aria-label="Começar um pomodoro: Escrever o texto da página inicial"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" /></svg></button></li>
+                <li class="card" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Concluir: Pagar o cartão de crédito"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Pagar o cartão de crédito</span><span class="meta"><i class="epic" style="--c:#2c8a5e"></i>Finanças<span class="dots" aria-hidden="true"><b></b></span></span><button type="button" class="play" aria-label="Começar um pomodoro: Pagar o cartão de crédito"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" /></svg></button></li>
+                <li class="card is-done" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="true" aria-label="Reabrir: Revisar o orçamento do mês"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Revisar o orçamento do mês</span><span class="meta"><i class="epic" style="--c:#2c8a5e"></i>Finanças<span class="dots" aria-hidden="true"><b class="on"></b></span></span></li>
+              </ul>
+            </div>
+            <div class="col" data-col="1">
+              <header><strong data-day="1">Seg</strong><span class="mono load"><span data-load="1">4</span> de 8</span></header>
+              <ul class="cards">
+                <li class="card" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Concluir: Escolher a hospedagem"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Escolher a hospedagem</span><span class="meta"><i class="epic" style="--c:#2f6fd0"></i>Lançamento do site<span class="dots" aria-hidden="true"><b></b></span></span></li>
+                <li class="card" data-est="3"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Concluir: Capítulo 4 do curso de dados"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Capítulo 4 do curso de dados</span><span class="meta"><i class="epic" style="--c:#a77a06"></i>Estudos<span class="dots" aria-hidden="true"><b></b><b></b><b></b></span></span></li>
+              </ul>
+            </div>
+            <div class="col" data-col="2">
+              <header><strong data-day="2">Ter</strong><span class="mono load"><span data-load="2">2</span> de 8</span></header>
+              <ul class="cards">
+                <li class="card" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Concluir: Marcar consulta no dentista"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Marcar consulta no dentista</span><span class="meta"><i class="epic" style="--c:#c2557a"></i>Saúde<span class="dots" aria-hidden="true"><b></b></span></span></li>
+                <li class="card" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Concluir: Configurar o domínio"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Configurar o domínio</span><span class="meta"><i class="epic" style="--c:#2f6fd0"></i>Lançamento do site<span class="dots" aria-hidden="true"><b></b></span></span></li>
+              </ul>
+            </div>
+            <div class="col" data-col="3">
+              <header><strong data-day="3">Qua</strong><span class="mono load"><span data-load="3">2</span> de 8</span></header>
+              <ul class="cards">
+                <li class="card" data-est="2"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Concluir: Fotos para a página Sobre"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Fotos para a página Sobre</span><span class="meta"><i class="epic" style="--c:#2f6fd0"></i>Lançamento do site<span class="dots" aria-hidden="true"><b></b><b></b></span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="timer" data-timer hidden aria-live="polite">
+            <span class="timer-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" /><circle class="arc" cx="18" cy="18" r="15.5" /></svg></span>
+            <span class="timer-clock mono" data-clock>25:00</span>
+            <span class="timer-task" data-timer-task></span>
+            <button type="button" class="chip-btn" data-timer-stop>Parar</button>
+          </div>
         </div>
-        <p class="fine when-soon">Download em breve para Windows e Android. Entre na lista e receba um aviso quando abrir.</p>
       </div>
-      <figure class="shot hero-shot">
-        <picture>
-          <source srcset="img/quadro-escuro.webp" media="(prefers-color-scheme: dark)" />
-          <img src="img/quadro.webp" width="1920" height="860" alt="O Quadro do Ritmo: a sprint da semana em colunas por dia, com a meta de pomodoros de cada dia e o progresso da sprint." />
-        </picture>
-      </figure>
     </section>
 
-    <section id="como-funciona" class="features wrap">
-      <article class="feature">
-        <div class="feature-text">
-          <p class="step">1</p>
-          <h2>Tudo o que você precisa fazer, num lugar só</h2>
-          <p>Anote no Backlog e agrupe por epics, como “Finanças” ou “Lançamento do site”. Cada epic mostra quanto já foi feito. Para montar a semana, marque as tarefas e crie a sprint.</p>
-        </div>
-        <figure class="shot"><img src="img/backlog.webp" width="1570" height="870" loading="lazy" alt="O Backlog com o painel de epics à esquerda e a sprint da semana com suas tarefas." /></figure>
-      </article>
-
-      <article class="feature reverse">
-        <div class="feature-text">
-          <p class="step">2</p>
-          <h2>A semana dividida por dia, sem passar da conta</h2>
-          <p>Escolha o dia da tarefa com um toque: Hoje, Amanhã ou um dia da semana. Prazo, prioridade e pomodoros previstos ficam juntos, e tudo se salva sozinho.</p>
-          <p>No Quadro, arraste as tarefas para o dia e a ordem que quiser. A coluna avisa quando o dia passa da sua meta de pomodoros.</p>
-        </div>
-        <figure class="shot"><img src="img/tarefa.webp" width="899" height="916" loading="lazy" alt="A janela de uma tarefa, com Quando em botões (Hoje, Amanhã, dias da semana), prazo, prioridade e pomodoros." /></figure>
-      </article>
-
-      <article class="feature">
-        <div class="feature-text">
-          <p class="step">3</p>
-          <h2>Uma tarefa de cada vez</h2>
-          <p>Escolha a tarefa e comece o Pomodoro. Cada bloco de foco fica registrado na tarefa e no epic. O timer continua visível enquanto você troca de tela.</p>
-        </div>
-        <figure class="shot"><img src="img/pomodoro.webp" width="1290" height="970" loading="lazy" alt="A tela do Pomodoro com o relógio de 25 minutos e as tarefas de hoje ao lado." /></figure>
-      </article>
+    <!-- 2. O ciclo: uma frase que se acende enquanto você desce (momento da página) -->
+    <section class="cycle" aria-labelledby="ciclo-titulo">
+      <div class="wrap">
+        <h2 id="ciclo-titulo" class="mono kicker">Como a semana anda</h2>
+        <p class="statement" data-highlight>Tudo o que aparece vai para o Backlog. No domingo, as tarefas da semana viram a sprint e cada uma ganha um dia. Na hora de fazer, um pomodoro de cada vez. Na sexta, as Estatísticas mostram para onde o tempo foi.</p>
+      </div>
     </section>
 
-    <section class="phone-band">
-      <div class="wrap phone-row">
-        <div class="phone-text">
-          <h2>No celular: o dia, a semana e o foco</h2>
-          <p>Anote rápido com o +, conclua com um toque e mande a tarefa para outro dia. O mini timer fica acima das abas. Tudo sincroniza com o computador pela sua conta.</p>
-          <ul class="ticks">
-            <li>Hoje, Semana, Backlog e Foco</li>
-            <li>Funciona sem internet e envia quando a conexão volta</li>
-            <li>Desfazer depois de concluir ou excluir</li>
+    <!-- 3. O app por telas, com abas -->
+    <section id="tour" class="tour" aria-labelledby="tour-titulo">
+      <div class="wrap">
+        <div class="tour-head">
+          <h2 id="tour-titulo">Quatro telas no computador</h2>
+          <div class="tabs" role="tablist" aria-label="Telas do Ritmo">
+            <span class="tab-pill" aria-hidden="true"></span>
+            <button type="button" role="tab" id="tab-backlog" aria-controls="painel-tour" aria-selected="true">Backlog</button>
+            <button type="button" role="tab" id="tab-tarefa" aria-controls="painel-tour" aria-selected="false" tabindex="-1">Tarefa</button>
+            <button type="button" role="tab" id="tab-foco" aria-controls="painel-tour" aria-selected="false" tabindex="-1">Foco</button>
+            <button type="button" role="tab" id="tab-estatisticas" aria-controls="painel-tour" aria-selected="false" tabindex="-1">Estatísticas</button>
+          </div>
+        </div>
+        <div id="painel-tour" class="tour-panel" role="tabpanel" aria-labelledby="tab-backlog">
+          <div class="tour-text">
+            <h3 data-tour-title>Backlog com epics</h3>
+            <p data-tour-text>Anote tudo e agrupe por epics, como Finanças ou Lançamento do site. Cada epic mostra quanto já foi feito. Para montar a semana, marque as tarefas e crie a sprint.</p>
+          </div>
+          <figure class="shot tour-shot">
+            <img data-tour-img src="img/backlog.webp" width="1570" height="870" alt="O Backlog com o painel de epics e a sprint da semana." />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. O celular -->
+    <section class="phone" aria-labelledby="celular-titulo">
+      <div class="wrap phone-grid">
+        <div class="phone-copy">
+          <h2 id="celular-titulo">O dia no bolso</h2>
+          <p>No celular ficam o Hoje, a Semana, o Backlog e o Foco. Anote pelo +, conclua com um toque e mande para outro dia. Funciona sem internet e envia quando a conexão volta.</p>
+          <ul class="facts">
+            <li><span class="mono">Hoje</span> o que está atrasado e o que é para agora</li>
+            <li><span class="mono">Semana</span> cada dia da sprint, em lista</li>
+            <li><span class="mono">Foco</span> o timer, com o mini timer acima das abas</li>
           </ul>
         </div>
         <div class="phones">
-          <img src="img/celular.webp" width="780" height="1688" loading="lazy" alt="A tela Hoje no celular, com as atrasadas, as tarefas do dia e as abas embaixo." />
-          <img src="img/celular-semana.webp" width="780" height="1688" loading="lazy" alt="A tela Semana no celular, com as tarefas de cada dia." />
+          <img src="img/celular.webp" width="780" height="1688" loading="lazy" alt="A tela Hoje do Ritmo no celular." />
+          <img src="img/celular-semana.webp" width="780" height="1688" loading="lazy" alt="A tela Semana do Ritmo no celular." />
         </div>
       </div>
     </section>
 
-    <section id="agentes" class="feature wrap agents">
-      <div class="feature-text">
-        <h2>Seus agentes de IA também anotam</h2>
-        <p>Conecte o Claude pelo MCP, ou um bot de WhatsApp pela API, e peça: “anota ligar para o banco amanhã”. Cada agente usa um token próprio, que você revoga quando quiser.</p>
-        <p>O que chega pelos agentes fica em <strong>Chegaram</strong>, no topo do Backlog, até você escolher um epic ou a sprint.</p>
-      </div>
-      <figure class="shot"><img src="img/chegaram.webp" width="1312" height="592" loading="lazy" alt="A seção Chegaram no Backlog, com uma tarefa vinda do WhatsApp e o botão Para a Sprint 4." /></figure>
-    </section>
-
-    <section class="feature reverse wrap">
-      <div class="feature-text">
-        <h2>Para onde foi o seu tempo</h2>
-        <p>A semana resumida numa frase. Foco e tarefas concluídas por dia, o esforço de cada epic, o que cada sprint entregou do que foi planejado e os horários em que você mais rende.</p>
-      </div>
-      <figure class="shot"><img src="img/estatisticas.webp" width="1590" height="940" loading="lazy" alt="As Estatísticas, com o resumo da semana, o gráfico de foco por dia e o esforço por epic." /></figure>
-    </section>
-
-    <section class="details wrap" aria-label="Detalhes">
-      <ul class="detail-list">
-        <li><strong>N</strong> anota uma tarefa de qualquer tela</li>
-        <li><strong>Ctrl+K</strong> acha qualquer tarefa pelo título ou número</li>
-        <li><strong>Tema claro e escuro</strong> segue o do sistema</li>
-        <li><strong>Cada conta</strong> só vê os próprios dados</li>
-      </ul>
-    </section>
-
-    <section id="baixar" class="download">
-      <div class="wrap">
-        <h2 class="when-open">Baixar o Ritmo</h2>
-        <h2 class="when-soon">Em breve para Windows e Android</h2>
-        <p class="fine when-open" data-version-long>Grátis. O app avisa e se atualiza sozinho quando sai versão nova.</p>
-        <div class="soon-box when-soon">
-          <p>O Ritmo ainda está em teste. Entre na lista de espera e você recebe um e-mail quando o download abrir.</p>
-          <button type="button" class="btn primary" data-waitlist>Entrar na lista de espera</button>
+    <!-- 5. Os agentes, numa faixa escura -->
+    <section id="agentes" class="agents" aria-labelledby="agentes-titulo">
+      <div class="wrap agents-grid">
+        <div class="agents-copy">
+          <h2 id="agentes-titulo">Agentes de IA que anotam por você</h2>
+          <p>Conecte o Claude pelo MCP, ou um bot de WhatsApp pela API, e mande a tarefa como mensagem. Cada agente tem um token próprio, que você revoga quando quiser.</p>
+          <p>O que chega fica em <strong>Chegaram</strong>, no topo do Backlog, até ganhar um epic ou entrar na sprint.</p>
         </div>
-        <div class="download-grid when-open">
-          <div class="download-item">
-            <h3>Windows</h3>
-            <p>Instalador para Windows 10 e 11. Crie sua conta no próprio app; sem conta, ele funciona só neste computador.</p>
+        <div class="relay" data-relay tabindex="0" aria-label="Uma mensagem para o agente vira uma tarefa em Chegaram">
+          <div class="bubble">anota ligar para o banco amanhã sobre a taxa</div>
+          <div class="relay-line" aria-hidden="true"><span></span></div>
+          <div class="arrived">
+            <p class="arrived-head"><strong>Chegaram</strong> <span>1 do agente</span></p>
+            <div class="arrived-row"><span class="mono key">RIT-116</span><span class="t">Ligar para o banco sobre a taxa</span><span class="src">via WhatsApp</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Fecho: lista de espera (ou download, quando abrir) -->
+    <section id="baixar" class="close" aria-labelledby="fecho-titulo">
+      <div class="wrap close-grid">
+        <div>
+          <h2 id="fecho-titulo" class="close-title"><span class="when-soon">Em breve para Windows e Android.</span><span class="when-open">Baixe o Ritmo.</span></h2>
+          <p class="when-soon">O Ritmo está em teste com poucas pessoas. Deixe o e-mail e você recebe um aviso no dia em que o download abrir.</p>
+          <p class="when-open" data-version-long>Grátis. O app avisa e se atualiza sozinho quando sai versão nova.</p>
+        </div>
+        <div class="close-actions">
+          <button type="button" class="btn primary big when-soon" data-waitlist>Entrar na lista de espera</button>
+          <div class="when-open download-list">
             <a class="btn primary" data-download="exe" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Baixar para Windows <span data-size="exe"></span></a>
-            <p class="note">Na primeira vez, o Windows pode mostrar “O Windows protegeu o computador”. Clique em <em>Mais informações</em> e depois em <em>Executar assim mesmo</em>.</p>
-          </div>
-          <div class="download-item">
-            <h3>Android</h3>
-            <p>Entre com a mesma conta do computador. Abra este link no celular para baixar o APK.</p>
-            <a class="btn" data-download="apk" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Baixar para Android <span data-size="apk"></span></a>
-            <p class="note">O Android vai pedir para permitir a instalação deste app pelo navegador. Permita só para esta instalação.</p>
+            <p class="note">Na primeira vez, o Windows pode mostrar “O Windows protegeu o computador”: clique em <em>Mais informações</em> e em <em>Executar assim mesmo</em>.</p>
+            <a class="btn ghost" data-download="apk" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Baixar para Android <span data-size="apk"></span></a>
+            <p class="note">Crie a conta no computador e entre com ela no celular.</p>
           </div>
         </div>
-        <p class="fine when-open"><a href="https://github.com/guibarra28/ritmo-releases/releases">Todas as versões e o que mudou em cada uma</a></p>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-row">
-      <span>Ritmo</span>
-      <a class="when-open" href="https://github.com/guibarra28/ritmo-releases/releases">Versões</a>
+      <span>Ritmo · 2026</span>
+      <a class="link when-open" href="https://github.com/guibarra28/ritmo-releases/releases">Versões</a>
     </div>
   </footer>
 
@@ -173,8 +214,7 @@
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
         </button>
       </header>
-      <p class="waitlist-intro">Deixe seu e-mail e avisamos quando o download abrir. Nada além disso.</p>
-
+      <p class="waitlist-intro">Um e-mail quando o download abrir. Nada além disso.</p>
       <label class="field">
         <span>Nome</span>
         <input name="nome" autocomplete="name" required maxlength="80" />
@@ -197,15 +237,15 @@
       </label>
       <!-- armadilha para robôs: pessoas não veem este campo -->
       <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
       <p class="form-error" role="alert" hidden></p>
       <div class="waitlist-foot">
         <button type="submit" class="btn primary">Entrar na lista</button>
       </div>
     </form>
     <div class="waitlist-done" hidden>
+      <svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" /><path d="M14 25l7 7 13-15" /></svg>
       <h2>Você está na lista</h2>
-      <p>Assim que o download abrir, você recebe um e-mail.</p>
+      <p>No dia em que o download abrir, chega um e-mail.</p>
       <button type="button" class="btn" data-close>Fechar</button>
     </div>
   </dialog>
