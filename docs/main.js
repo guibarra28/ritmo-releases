@@ -2,9 +2,10 @@
 // Quando o download abrir: troque para true. Os botões passam a apontar para a última versão no GitHub.
 const DOWNLOADS_OPEN = false
 
-// Lista de espera: o FormSubmit recebe o envio e manda para o e-mail do dono.
-// O código depois de /ajax/ é o endereço privado que o FormSubmit dá na ativação (o e-mail não aparece na página).
-const WAITLIST_ENDPOINT = 'https://formsubmit.co/ajax/6ce0d1efd436e45ca3c27995444507f6'
+// Lista de espera: o Web3Forms recebe o envio e manda para o e-mail do dono.
+// A chave pode ficar pública: ela só permite enviar para o e-mail cadastrado, que não aparece na página.
+const WAITLIST_ENDPOINT = 'https://api.web3forms.com/submit'
+const WAITLIST_KEY = '076f8fe9-1cde-49ab-996b-1b6bd1a0c3bc'
 
 // ---------- Download aberto ou em breve ----------
 document.documentElement.dataset.downloads = DOWNLOADS_OPEN ? 'open' : 'soon'
@@ -86,13 +87,13 @@ form.addEventListener('submit', async (e) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
+        access_key: WAITLIST_KEY,
+        subject: `Ritmo: ${data.nome.trim()} entrou na lista de espera`,
+        from_name: 'Lista de espera do Ritmo',
         nome: data.nome.trim(),
         email: data.email.trim(),
         aparelho: data.aparelho,
-        mensagem: (data.mensagem || '').trim() || '(sem mensagem)',
-        _subject: `Ritmo: ${data.nome.trim()} entrou na lista de espera`,
-        _template: 'table',
-        _replyto: data.email.trim()
+        mensagem: (data.mensagem || '').trim() || '(sem mensagem)'
       })
     })
     const body = await res.json().catch(() => ({}))
