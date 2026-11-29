@@ -370,3 +370,10 @@ html:not(.js) .tabs [role='tab'][aria-selected='true'] { background: var(--surfa
 .maker-role { font-size: 14px; color: var(--muted); }
 .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 14px; }
 @media (max-width: 640px) { .foot-grid { flex-direction: column; align-items: flex-start; } }
+
+/* ---------- troca de idioma (PT · EN) ---------- */
+.lang { display: inline-flex; align-items: center; gap: 6px; font: 400 13px var(--mono); color: var(--muted); }
+.lang .lang-on { color: var(--ink); }
+.lang a { min-height: 32px; display: inline-flex; align-items: center; }
+@media (max-width: 640px) { .top-nav .lang { display: inline-flex; } }
+@media (max-width: 640px) { .top-nav .lang .link { display: inline-flex; } }

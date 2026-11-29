@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-downloads="soon" data-type="software" data-assets="../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ritmo: weekly sprints and Pomodoro for Windows and Android</title>
+  <meta name="description" content="A to-do app for people who plan their week in sprints: a backlog with epics, a board with one column per day and a 25-minute Pomodoro. Windows and Android." />
+  <meta name="page-type" content="software" />
+  <meta name="site-kind" content="software" />
+  <meta name="theme-color" content="#0d7480" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://ritmo.guilhermebarra.com/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://ritmo.guilhermebarra.com/" />
+  <link rel="alternate" hreflang="en" href="https://ritmo.guilhermebarra.com/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://ritmo.guilhermebarra.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ritmo" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Ritmo: weekly sprints and Pomodoro" />
+  <meta property="og:description" content="A backlog with epics, a board per day and the 25-minute Pomodoro. Windows and Android." />
+  <meta property="og:image" content="https://ritmo.guilhermebarra.com/img/compartilhar.png" />
+  <meta property="og:url" content="https://ritmo.guilhermebarra.com/en/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./" aria-label="Ritmo, home">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0d7480" /><path d="M5.6 18.6V12a6.4 6.4 0 0 1 12.8 0v6.6h-4V12a2.4 2.4 0 0 0-4.8 0v6.6z" fill="#fff" /></svg>
+        Ritmo
+      </a>
+      <nav class="top-nav" aria-label="Sections">
+        <a class="link" href="#tour">The app</a>
+        <a class="link" href="#agents">Agents</a>
+        <span class="lang" aria-label="Language"><a class="link" href="../" hreflang="pt-BR" lang="pt-BR">PT</a><span aria-hidden="true">·</span><span class="lang-on" aria-current="true">EN</span></span>
+        <a class="btn small when-open" href="#download">Download</a>
+        <button type="button" class="btn small when-soon" data-waitlist>Join the list</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" data-enter>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker mono">Windows and Android · in testing</p>
+          <h1 class="hero-title"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">week</span> <span class="w" style="--i:2">as</span> <span class="w" style="--i:3">a</span> <span class="w" style="--i:4">sprint,</span> <span class="w" style="--i:5">with</span> <span class="w" style="--i:6">the</span> <span class="w" style="--i:7">Pomodoro</span> <span class="w" style="--i:8">built</span> <span class="w" style="--i:9">in.</span></h1>
+          <p class="lead">Ritmo is a to-do app for people who plan their week: a backlog with epics, a board with one column per day and a 25-minute timer next to every task.</p>
+          <div class="cta when-soon">
+            <button type="button" class="btn primary" data-waitlist>Join the waitlist</button>
+            <a class="btn ghost" href="#tour">See the app</a>
+          </div>
+          <div class="cta when-open">
+            <a class="btn primary" data-download="exe" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Download for Windows</a>
+            <a class="btn ghost" data-download="apk" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Download for Android</a>
+          </div>
+          <p class="fine when-soon">Downloads open soon. The waitlist gets an email on the day. The app is in Portuguese for now; English is on the way.</p>
+          <p class="fine when-open" data-version>Free. Updates itself.</p>
+        </div>
+
+        <!-- The live Board: check a task, start a pomodoro or press N -->
+        <div class="app-frame" data-board role="region" aria-label="Ritmo Board demo">
+          <div class="app-bar">
+            <span class="app-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="app-title">Sprint 4</span>
+            <span class="app-progress" aria-live="polite"><span class="roll" data-done>1</span> of <span data-total>8</span> done</span>
+            <button type="button" class="chip-btn" data-add>New task <kbd>N</kbd></button>
+          </div>
+          <div class="board" data-columns>
+            <div class="col today" data-col="0">
+              <header><strong data-day="0">Today</strong><span class="mono load"><span data-load="0">3</span> of 8</span></header>
+              <ul class="cards">
+                <li class="card" data-est="2"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete: Write the homepage copy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Write the homepage copy</span><span class="meta"><i class="epic" style="--c:#2f6fd0"></i>Website launch<span class="dots" aria-hidden="true"><b class="on"></b><b></b></span></span><button type="button" class="play" aria-label="Start a pomodoro: Write the homepage copy"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" /></svg></button></li>
+                <li class="card" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete: Pay the credit card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Pay the credit card</span><span class="meta"><i class="epic" style="--c:#2c8a5e"></i>Finances<span class="dots" aria-hidden="true"><b></b></span></span><button type="button" class="play" aria-label="Start a pomodoro: Pay the credit card"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" /></svg></button></li>
+                <li class="card is-done" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="true" aria-label="Reopen: Review the monthly budget"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Review the monthly budget</span><span class="meta"><i class="epic" style="--c:#2c8a5e"></i>Finances<span class="dots" aria-hidden="true"><b class="on"></b></span></span></li>
+              </ul>
+            </div>
+            <div class="col" data-col="1">
+              <header><strong data-day="1">Mon</strong><span class="mono load"><span data-load="1">4</span> of 8</span></header>
+              <ul class="cards">
+                <li class="card" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete: Pick a hosting plan"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Pick a hosting plan</span><span class="meta"><i class="epic" style="--c:#2f6fd0"></i>Website launch<span class="dots" aria-hidden="true"><b></b></span></span></li>
+                <li class="card" data-est="3"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete: Chapter 4 of the data course"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Chapter 4 of the data course</span><span class="meta"><i class="epic" style="--c:#a77a06"></i>Studies<span class="dots" aria-hidden="true"><b></b><b></b><b></b></span></span></li>
+              </ul>
+            </div>
+            <div class="col" data-col="2">
+              <header><strong data-day="2">Tue</strong><span class="mono load"><span data-load="2">2</span> of 8</span></header>
+              <ul class="cards">
+                <li class="card" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete: Book a dentist appointment"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Book a dentist appointment</span><span class="meta"><i class="epic" style="--c:#c2557a"></i>Health<span class="dots" aria-hidden="true"><b></b></span></span></li>
+                <li class="card" data-est="1"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete: Set up the domain"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Set up the domain</span><span class="meta"><i class="epic" style="--c:#2f6fd0"></i>Website launch<span class="dots" aria-hidden="true"><b></b></span></span></li>
+              </ul>
+            </div>
+            <div class="col" data-col="3">
+              <header><strong data-day="3">Wed</strong><span class="mono load"><span data-load="3">2</span> of 8</span></header>
+              <ul class="cards">
+                <li class="card" data-est="2"><button type="button" class="check" role="checkbox" aria-checked="false" aria-label="Complete: Photos for the About page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title">Photos for the About page</span><span class="meta"><i class="epic" style="--c:#2f6fd0"></i>Website launch<span class="dots" aria-hidden="true"><b></b><b></b></span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="timer" data-timer hidden aria-live="polite">
+            <span class="timer-ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" /><circle class="arc" cx="18" cy="18" r="15.5" /></svg></span>
+            <span class="timer-clock mono" data-clock>25:00</span>
+            <span class="timer-task" data-timer-task></span>
+            <button type="button" class="chip-btn" data-timer-stop>Stop</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cycle" aria-labelledby="cycle-title">
+      <div class="wrap">
+        <h2 id="cycle-title" class="mono kicker">How the week runs</h2>
+        <p class="statement" data-highlight>Everything that comes up goes to the Backlog. On Sunday, the week’s tasks become the sprint and each one gets a day. When it’s time to work, one pomodoro at a time. On Friday, Statistics show where the time went.</p>
+      </div>
+    </section>
+
+    <section id="tour" class="tour" aria-labelledby="tour-title">
+      <div class="wrap">
+        <div class="tour-head">
+          <h2 id="tour-title">Four screens on the computer</h2>
+          <div class="tabs" role="tablist" aria-label="Ritmo screens">
+            <span class="tab-pill" aria-hidden="true"></span>
+            <button type="button" role="tab" id="tab-backlog" aria-controls="painel-tour" aria-selected="true">Backlog</button>
+            <button type="button" role="tab" id="tab-tarefa" aria-controls="painel-tour" aria-selected="false" tabindex="-1">Task</button>
+            <button type="button" role="tab" id="tab-foco" aria-controls="painel-tour" aria-selected="false" tabindex="-1">Focus</button>
+            <button type="button" role="tab" id="tab-estatisticas" aria-controls="painel-tour" aria-selected="false" tabindex="-1">Statistics</button>
+          </div>
+        </div>
+        <div id="painel-tour" class="tour-panel" role="tabpanel" aria-labelledby="tab-backlog">
+          <div class="tour-text">
+            <h3 data-tour-title>Backlog with epics</h3>
+            <p data-tour-text>Write everything down and group it by epic, like Finances or Website launch. Each epic shows how much is done. To plan the week, select tasks and create the sprint.</p>
+          </div>
+          <figure class="shot tour-shot">
+            <img data-tour-img src="../img/backlog.webp" width="1570" height="870" alt="The Backlog with the epics panel and the week’s sprint." />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="phone" aria-labelledby="phone-title">
+      <div class="wrap phone-grid">
+        <div class="phone-copy">
+          <h2 id="phone-title">Your day in your pocket</h2>
+          <p>On the phone you get Today, Week, Backlog and Focus. Add a task with the +, finish it with a tap and move it to another day. It works offline and syncs when you’re back online.</p>
+          <ul class="facts">
+            <li><span class="mono">Today</span> what’s overdue and what’s for now</li>
+            <li><span class="mono">Week</span> each day of the sprint, as a list</li>
+            <li><span class="mono">Focus</span> the timer, with a mini timer above the tabs</li>
+          </ul>
+        </div>
+        <div class="phones">
+          <img src="../img/celular.webp" width="780" height="1688" loading="lazy" alt="Ritmo’s Today screen on the phone." />
+          <img src="../img/celular-semana.webp" width="780" height="1688" loading="lazy" alt="Ritmo’s Week screen on the phone." />
+        </div>
+      </div>
+    </section>
+
+    <section id="agents" class="agents" aria-labelledby="agents-title">
+      <div class="wrap agents-grid">
+        <div class="agents-copy">
+          <h2 id="agents-title">AI agents that take notes for you</h2>
+          <p>Connect Claude through MCP, or a WhatsApp bot through the API, and send the task as a message. Each agent has its own token, which you can revoke at any time.</p>
+          <p>What comes in lands in <strong>Arrived</strong>, at the top of the Backlog, until it gets an epic or joins the sprint.</p>
+        </div>
+        <div class="relay" data-relay tabindex="0" aria-label="A message to the agent becomes a task in Arrived">
+          <div class="bubble">note: call the bank tomorrow about the fee</div>
+          <div class="relay-line" aria-hidden="true"><span></span></div>
+          <div class="arrived">
+            <p class="arrived-head"><strong>Arrived</strong> <span>1 from the agent</span></p>
+            <div class="arrived-row"><span class="mono key">RIT-116</span><span class="t">Call the bank about the fee</span><span class="src">via WhatsApp</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="close" aria-labelledby="close-title">
+      <div class="wrap close-grid">
+        <div>
+          <h2 id="close-title" class="close-title"><span class="when-soon">Coming soon for Windows and Android.</span><span class="when-open">Download Ritmo.</span></h2>
+          <p class="when-soon">Ritmo is in testing with a small group. Leave your email and you’ll hear from us the day downloads open.</p>
+          <p class="when-open" data-version-long>Free. The app tells you and updates itself when a new version is out.</p>
+        </div>
+        <div class="close-actions">
+          <button type="button" class="btn primary big when-soon" data-waitlist>Join the waitlist</button>
+          <div class="when-open download-list">
+            <a class="btn primary" data-download="exe" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Download for Windows <span data-size="exe"></span></a>
+            <p class="note">The first time, Windows may show “Windows protected your PC”: click <em>More info</em>, then <em>Run anyway</em>.</p>
+            <a class="btn ghost" data-download="apk" href="https://github.com/guibarra28/ritmo-releases/releases/latest">Download for Android <span data-size="apk"></span></a>
+            <p class="note">Create your account on the computer and sign in with it on the phone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <a class="maker" href="https://guilhermebarra.com" target="_blank" rel="noopener">
+        <img src="../img/guilherme.webp" width="96" height="96" loading="lazy" alt="Guilherme Barra" />
+        <span class="maker-text">
+          <span class="mono maker-label">Made by</span>
+          <strong>Guilherme Barra</strong>
+          <span class="maker-role">Senior Product Manager building AI, SaaS and marketplace products</span>
+        </span>
+      </a>
+      <div class="foot-links">
+        <a class="link" href="https://guilhermebarra.com" target="_blank" rel="noopener">guilhermebarra.com</a>
+        <a class="link" href="https://www.linkedin.com/in/guilhermebarra" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="link when-open" href="https://github.com/guibarra28/ritmo-releases/releases">Releases</a>
+        <a class="link" href="../" hreflang="pt-BR" lang="pt-BR">Em português</a>
+        <span>Ritmo · 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="waitlist" class="waitlist" aria-labelledby="waitlist-title">
+    <form class="waitlist-form" novalidate>
+      <header class="waitlist-head">
+        <h2 id="waitlist-title">Waitlist</h2>
+        <button type="button" class="icon-close" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </header>
+      <p class="waitlist-intro">One email when downloads open. Nothing else.</p>
+      <label class="field">
+        <span>Name</span>
+        <input name="nome" autocomplete="name" required maxlength="80" />
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" required maxlength="120" />
+      </label>
+      <fieldset class="field">
+        <legend>Where you’d use it</legend>
+        <div class="choices">
+          <label><input type="radio" name="aparelho" value="Computer and phone" checked /> Computer and phone</label>
+          <label><input type="radio" name="aparelho" value="Computer only (Windows)" /> Computer only</label>
+          <label><input type="radio" name="aparelho" value="Phone only (Android)" /> Phone only</label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>How do you organize your tasks today? <em>(optional)</em></span>
+        <textarea name="mensagem" rows="3" maxlength="1000"></textarea>
+      </label>
+      <!-- trap for bots: people don't see this field -->
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <p class="form-error" role="alert" hidden></p>
+      <div class="waitlist-foot">
+        <button type="submit" class="btn primary">Join the list</button>
+      </div>
+    </form>
+    <div class="waitlist-done" hidden>
+      <svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" /><path d="M14 25l7 7 13-15" /></svg>
+      <h2>You’re on the list</h2>
+      <p>When downloads open, you’ll get an email.</p>
+      <button type="button" class="btn" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <script src="../main.js" defer></script>
+</body>
+</html>

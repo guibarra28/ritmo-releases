@@ -9,6 +9,35 @@ const WAITLIST_KEY = '076f8fe9-1cde-49ab-996b-1b6bd1a0c3bc'
 
 const root = document.documentElement
 root.classList.add('js')
+
+// Idioma da página (pt na raiz, en em /en/). As imagens ficam na raiz.
+const EN = root.lang.toLowerCase().startsWith('en')
+const ASSETS = root.dataset.assets || ''
+const L = EN
+  ? {
+      days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      complete: 'Complete', reopen: 'Reopen', start: 'Start a pomodoro', noEpic: 'No epic',
+      newTitle: 'New task title', newPlaceholder: 'New task for today, Enter saves',
+      keys: ['backlog.', 'sprint', 'pomodoro', 'statistics'],
+      nameError: 'Please enter your name.', emailError: 'Please check the email.',
+      sendError: 'Could not send right now. Please try again in a moment.',
+      sending: 'Sending…', submit: 'Join the list',
+      version: (v) => `Version ${v}. Free. Updates itself.`,
+      versionLong: (v, d) => `Version ${v}${d ? `, ${d}` : ''}. Free. The app tells you and updates itself when a new version is out.`,
+      locale: 'en-US'
+    }
+  : {
+      days: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+      complete: 'Concluir', reopen: 'Reabrir', start: 'Começar um pomodoro', noEpic: 'Sem epic',
+      newTitle: 'Título da nova tarefa', newPlaceholder: 'Nova tarefa para hoje, Enter salva',
+      keys: ['backlog.', 'sprint', 'pomodoro', 'estatísticas'],
+      nameError: 'Escreva seu nome.', emailError: 'Confira o e-mail.',
+      sendError: 'Não deu para enviar agora. Tente de novo em instantes.',
+      sending: 'Enviando…', submit: 'Entrar na lista',
+      version: (v) => `Versão ${v}. Grátis. Atualiza sozinho.`,
+      versionLong: (v, d) => `Versão ${v}${d ? `, de ${d}` : ''}. Grátis. O app avisa e se atualiza sozinho quando sai versão nova.`,
+      locale: 'pt-BR'
+    }
 root.dataset.downloads = DOWNLOADS_OPEN ? 'open' : 'soon'
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const typing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
@@ -28,10 +57,10 @@ if (DOWNLOADS_OPEN) {
         document.querySelectorAll(`[data-size="${ext}"]`).forEach((s) => (s.textContent = `· ${Math.round(asset.size / 1048576)} MB`))
       }
       const version = String(rel.tag_name || '').replace(/^v/, '')
-      const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }) : null
+      const date = rel.published_at ? new Date(rel.published_at).toLocaleDateString(L.locale, { day: 'numeric', month: 'long' }) : null
       if (version) {
-        document.querySelectorAll('[data-version]').forEach((p) => (p.textContent = `Versão ${version}. Grátis. Atualiza sozinho.`))
-        document.querySelectorAll('[data-version-long]').forEach((p) => (p.textContent = `Versão ${version}${date ? `, de ${date}` : ''}. Grátis. O app avisa e se atualiza sozinho quando sai versão nova.`))
+        document.querySelectorAll('[data-version]').forEach((p) => (p.textContent = L.version(version)))
+        document.querySelectorAll('[data-version-long]').forEach((p) => (p.textContent = L.versionLong(version, date)))
       }
     } catch {
       /* os links continuam levando à página da última versão */
@@ -46,7 +75,7 @@ if (board) {
   cards().forEach((c, i) => c.style.setProperty('--n', i))
 
   // dias de verdade: hoje e os próximos três
-  const short = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+  const short = L.days
   const now = new Date()
   board.querySelectorAll('[data-day]').forEach((el) => {
     const n = Number(el.dataset.day)
@@ -87,7 +116,7 @@ if (board) {
       const done = card.classList.toggle('is-done')
       check.setAttribute('aria-checked', String(done))
       const title = card.querySelector('.title').textContent
-      check.setAttribute('aria-label', `${done ? 'Reabrir' : 'Concluir'}: ${title}`)
+      check.setAttribute('aria-label', `${done ? L.reopen : L.complete}: ${title}`)
       if (done && card === focusCard) stopTimer()
       refresh()
       return
@@ -145,7 +174,7 @@ if (board) {
     if (board.querySelector('.new-card')) return board.querySelector('.new-card input').focus()
     const li = document.createElement('li')
     li.className = 'new-card'
-    li.innerHTML = '<input aria-label="Título da nova tarefa" placeholder="Nova tarefa para hoje, Enter salva" maxlength="80" />'
+    li.innerHTML = `<input aria-label="${L.newTitle}" placeholder="${L.newPlaceholder}" maxlength="80" />`
     todayList.prepend(li)
     const input = li.querySelector('input')
     input.focus()
@@ -157,10 +186,10 @@ if (board) {
       const card = document.createElement('li')
       card.className = 'card'
       card.dataset.est = '1'
-      card.innerHTML = `<button type="button" class="check" role="checkbox" aria-checked="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title"></span><span class="meta"><i class="epic" style="--c:#6f7480"></i>Sem epic<span class="dots" aria-hidden="true"><b></b></span></span><button type="button" class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" /></svg></button>`
+      card.innerHTML = `<button type="button" class="check" role="checkbox" aria-checked="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></button><span class="title"></span><span class="meta"><i class="epic" style="--c:#6f7480"></i>${L.noEpic}<span class="dots" aria-hidden="true"><b></b></span></span><button type="button" class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" /></svg></button>`
       card.querySelector('.title').textContent = title
-      card.querySelector('.check').setAttribute('aria-label', `Concluir: ${title}`)
-      card.querySelector('.play').setAttribute('aria-label', `Começar um pomodoro: ${title}`)
+      card.querySelector('.check').setAttribute('aria-label', `${L.complete}: ${title}`)
+      card.querySelector('.play').setAttribute('aria-label', `${L.start}: ${title}`)
       li.replaceWith(card)
       card.animate?.([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: reduced() ? 1 : 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
       refresh()
@@ -178,12 +207,19 @@ if (board) {
 }
 
 // ---------- Abas das telas: a pílula desliza, a imagem troca com desfoque ----------
-const TOUR = {
+const TOUR_EN = {
+  backlog: { title: 'Backlog with epics', text: 'Write everything down and group it by epic, like Finances or Website launch. Each epic shows how much is done. To plan the week, select tasks and create the sprint.', img: 'img/backlog.webp', w: 1570, h: 870, alt: 'The Backlog with the epics panel and the week’s sprint.' },
+  tarefa: { title: 'Every task on its day', text: 'Pick the day with one click: Today, Tomorrow or a weekday. Due date, priority, estimated pomodoros, subtasks and attachments sit together, and everything saves itself.', img: 'img/tarefa.webp', w: 899, h: 916, alt: 'A task window with the weekdays as buttons.' },
+  foco: { title: 'One pomodoro at a time', text: 'Pick one of today’s tasks and start. Each 25-minute block is logged on the task and its epic, and the timer stays visible in the sidebar.', img: 'img/pomodoro.webp', w: 1290, h: 970, alt: 'The Pomodoro screen with the clock and today’s tasks.' },
+  estatisticas: { title: 'Where the time went', text: 'Your week in one sentence, focus and finished tasks per day, the effort of each epic and how much of the plan each sprint delivered.', img: 'img/estatisticas.webp', w: 1590, h: 940, alt: 'Statistics with the week summary and the daily chart.' }
+}
+const TOUR_PT = {
   backlog: { title: 'Backlog com epics', text: 'Anote tudo e agrupe por epics, como Finanças ou Lançamento do site. Cada epic mostra quanto já foi feito. Para montar a semana, marque as tarefas e crie a sprint.', img: 'img/backlog.webp', w: 1570, h: 870, alt: 'O Backlog com o painel de epics e a sprint da semana.' },
   tarefa: { title: 'Cada tarefa no seu dia', text: 'Escolha o dia com um toque: Hoje, Amanhã ou um dia da semana. Prazo, prioridade, pomodoros previstos, subtarefas e anexos ficam juntos, e tudo se salva sozinho.', img: 'img/tarefa.webp', w: 899, h: 916, alt: 'A janela de uma tarefa, com os dias da semana em botões.' },
   foco: { title: 'Um pomodoro de cada vez', text: 'Escolha a tarefa de hoje e comece. Cada bloco de 25 minutos fica registrado na tarefa e no epic, e o timer continua visível na barra lateral.', img: 'img/pomodoro.webp', w: 1290, h: 970, alt: 'A tela do Pomodoro com o relógio e as tarefas de hoje.' },
   estatisticas: { title: 'Para onde foi o tempo', text: 'A semana numa frase, o foco e as tarefas concluídas por dia, o esforço de cada epic e o que cada sprint entregou do planejado.', img: 'img/estatisticas.webp', w: 1590, h: 940, alt: 'As Estatísticas, com o resumo da semana e o gráfico por dia.' }
 }
+const TOUR = EN ? TOUR_EN : TOUR_PT
 const tabs = document.querySelector('.tabs')
 if (tabs) {
   const pill = tabs.querySelector('.tab-pill')
@@ -195,7 +231,7 @@ if (tabs) {
     pill.style.transform = `translateX(${btn.offsetLeft}px)`
   }
   // as imagens das abas já ficam no cache, para a troca ser imediata
-  Object.values(TOUR).forEach((t) => (new Image().src = t.img))
+  Object.values(TOUR).forEach((t) => (new Image().src = ASSETS + t.img))
   const select = (btn, focus) => {
     if (btn.getAttribute('aria-selected') === 'true') return
     buttons.forEach((b) => {
@@ -210,7 +246,7 @@ if (tabs) {
     const apply = () => {
       panel.querySelector('[data-tour-title]').textContent = t.title
       panel.querySelector('[data-tour-text]').textContent = t.text
-      img.src = t.img
+      img.src = ASSETS + t.img
       img.width = t.w
       img.height = t.h
       img.alt = t.alt
@@ -243,7 +279,7 @@ if (tabs) {
 // ---------- A frase da semana: as palavras se acendem enquanto a seção passa ----------
 const statement = document.querySelector('[data-highlight]')
 if (statement) {
-  const KEYS = new Set(['backlog.', 'sprint', 'pomodoro', 'estatísticas'])
+  const KEYS = new Set(L.keys)
   const words = statement.textContent.trim().split(/\s+/)
   statement.textContent = ''
   words.forEach((w, i) => {
@@ -329,11 +365,11 @@ form.addEventListener('submit', async (e) => {
   const emailOk = email.checkValidity() && !!data.email.trim()
   name.setAttribute('aria-invalid', String(!nameOk))
   email.setAttribute('aria-invalid', String(!emailOk))
-  if (!nameOk) return showError('Escreva seu nome.', name)
-  if (!emailOk) return showError('Confira o e-mail.', email)
+  if (!nameOk) return showError(L.nameError, name)
+  if (!emailOk) return showError(L.emailError, email)
 
   submit.disabled = true
-  submit.textContent = 'Enviando…'
+  submit.textContent = L.sending
   try {
     const res = await fetch(WAITLIST_ENDPOINT, {
       method: 'POST',
@@ -345,7 +381,8 @@ form.addEventListener('submit', async (e) => {
         nome: data.nome.trim(),
         email: data.email.trim(),
         aparelho: data.aparelho,
-        mensagem: (data.mensagem || '').trim() || '(sem mensagem)'
+        mensagem: (data.mensagem || '').trim() || '(sem mensagem)',
+        idioma: EN ? 'inglês (página /en/)' : 'português'
       })
     })
     const body = await res.json().catch(() => ({}))
@@ -355,9 +392,9 @@ form.addEventListener('submit', async (e) => {
     done.hidden = false
     done.querySelector('.btn').focus()
   } catch {
-    showError('Não deu para enviar agora. Tente de novo em instantes.')
+    showError(L.sendError)
   } finally {
     submit.disabled = false
-    submit.textContent = 'Entrar na lista'
+    submit.textContent = L.submit
   }
 })
