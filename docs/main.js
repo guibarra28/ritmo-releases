@@ -208,10 +208,10 @@ if (board) {
 
 // ---------- Abas das telas: a pílula desliza, a imagem troca com desfoque ----------
 const TOUR_EN = {
-  backlog: { title: 'Backlog with epics', text: 'Write everything down and group it by epic, like Finances or Website launch. Each epic shows how much is done. To plan the week, select tasks and create the sprint.', img: 'img/backlog.webp', w: 1570, h: 870, alt: 'The Backlog with the epics panel and the week’s sprint.' },
-  tarefa: { title: 'Every task on its day', text: 'Pick the day with one click: Today, Tomorrow or a weekday. Due date, priority, estimated pomodoros, subtasks and attachments sit together, and everything saves itself.', img: 'img/tarefa.webp', w: 899, h: 916, alt: 'A task window with the weekdays as buttons.' },
-  foco: { title: 'One pomodoro at a time', text: 'Pick one of today’s tasks and start. Each 25-minute block is logged on the task and its epic, and the timer stays visible in the sidebar.', img: 'img/pomodoro.webp', w: 1290, h: 970, alt: 'The Pomodoro screen with the clock and today’s tasks.' },
-  estatisticas: { title: 'Where the time went', text: 'Your week in one sentence, focus and finished tasks per day, the effort of each epic and how much of the plan each sprint delivered.', img: 'img/estatisticas.webp', w: 1590, h: 940, alt: 'Statistics with the week summary and the daily chart.' }
+  backlog: { title: 'Backlog with epics', text: 'Write everything down and group it by epic, like Finances or Website launch. Each epic shows how much is done. To plan the week, select tasks and create the sprint.', img: 'img/en/backlog.webp', w: 2036, h: 1328, alt: 'The Backlog with the epics panel and the week’s sprint.' },
+  tarefa: { title: 'Every task on its day', text: 'Pick the day with one click: Today, Tomorrow or a weekday. Due date, priority, estimated pomodoros, subtasks and attachments sit together, and everything saves itself.', img: 'img/en/tarefa.webp', w: 1360, h: 1386, alt: 'A task window with the weekdays as buttons.' },
+  foco: { title: 'One pomodoro at a time', text: 'Pick one of today’s tasks and start. Each 25-minute block is logged on the task and its epic, and the timer stays visible in the sidebar.', img: 'img/en/pomodoro.webp', w: 1364, h: 1280, alt: 'The Pomodoro screen with the clock and today’s tasks.' },
+  estatisticas: { title: 'Where the time went', text: 'Your week in one sentence, focus and finished tasks per day, the effort of each epic and how much of the plan each sprint delivered.', img: 'img/en/estatisticas.webp', w: 1590, h: 1292, alt: 'Statistics with the week summary and the daily chart.' }
 }
 const TOUR_PT = {
   backlog: { title: 'Backlog com epics', text: 'Anote tudo e agrupe por epics, como Finanças ou Lançamento do site. Cada epic mostra quanto já foi feito. Para montar a semana, marque as tarefas e crie a sprint.', img: 'img/backlog.webp', w: 1570, h: 870, alt: 'O Backlog com o painel de epics e a sprint da semana.' },
