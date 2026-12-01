@@ -1,6 +1,6 @@
 // ---------- Configuração ----------
 // Quando o download abrir: troque para true. Os botões passam a apontar para a última versão no GitHub.
-const DOWNLOADS_OPEN = false
+const DOWNLOADS_OPEN = true
 
 // Lista de espera: o Web3Forms recebe o envio e manda para o e-mail do dono.
 // A chave pode ficar pública: ela só permite enviar para o e-mail cadastrado, que não aparece na página.
@@ -23,6 +23,7 @@ const L = EN
       sendError: 'Could not send right now. Please try again in a moment.',
       sending: 'Sending…', submit: 'Join the list',
       version: (v) => `Version ${v}. Free. Updates itself.`,
+      dl: { exe: 'Download for Windows', dmg: 'Download for Mac', apk: 'Download for Android' },
       versionLong: (v, d) => `Version ${v}${d ? `, ${d}` : ''}. Free. The app tells you and updates itself when a new version is out.`,
       locale: 'en-US'
     }
@@ -35,6 +36,7 @@ const L = EN
       sendError: 'Não deu para enviar agora. Tente de novo em instantes.',
       sending: 'Enviando…', submit: 'Entrar na lista',
       version: (v) => `Versão ${v}. Grátis. Atualiza sozinho.`,
+      dl: { exe: 'Baixar para Windows', dmg: 'Baixar para Mac', apk: 'Baixar para Android' },
       versionLong: (v, d) => `Versão ${v}${d ? `, de ${d}` : ''}. Grátis. O app avisa e se atualiza sozinho quando sai versão nova.`,
       locale: 'pt-BR'
     }
@@ -44,13 +46,20 @@ const typing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT
 
 // ---------- Download (quando aberto) ----------
 if (DOWNLOADS_OPEN) {
+  // o botão principal segue o sistema de quem visita
+  const ua = navigator.userAgent
+  const mine = /Android/i.test(ua) ? 'apk' : /Mac/i.test(navigator.platform || ua) && !/iPhone|iPad/i.test(ua) ? 'dmg' : 'exe'
+  document.querySelectorAll('[data-download="auto"]').forEach((a) => {
+    a.dataset.download = mine
+    a.textContent = L.dl[mine]
+  })
   ;(async () => {
     try {
       const res = await fetch('https://api.github.com/repos/guibarra28/ritmo-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
       if (!res.ok) return
       const rel = await res.json()
       const find = (ext) => (rel.assets || []).find((a) => a.name.toLowerCase().endsWith('.' + ext))
-      for (const ext of ['exe', 'apk']) {
+      for (const ext of ['exe', 'dmg', 'apk']) {
         const asset = find(ext)
         if (!asset) continue
         document.querySelectorAll(`[data-download="${ext}"]`).forEach((a) => a.setAttribute('href', asset.browser_download_url))
