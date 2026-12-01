@@ -45,6 +45,13 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const typing = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
 
 // ---------- Download (quando aberto) ----------
+// Ícones dos sistemas nos botões de download (na cor do texto do botão)
+const OS_ICON = {
+  exe: '<svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.3 10.2 4.3v7.1H3zM11.2 4.1 21 2.8v8.6h-9.8zM3 12.6h7.2v7.1L3 18.7zM11.2 12.6H21v8.6l-9.8-1.3z"/></svg>',
+  dmg: '<svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-2.9.9-3.7 2.3-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.6-1-2.6-3.5zM14.1 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>',
+  apk: '<svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.3 4.2a.5.5 0 0 1 .7.1l1.3 2a7.6 7.6 0 0 1 5.4 0l1.3-2a.5.5 0 1 1 .8.6l-1.2 1.9A7 7 0 0 1 19 13H5a7 7 0 0 1 3.4-6.2L7.2 4.9a.5.5 0 0 1 .1-.7zM9 9.2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm6 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zM5 14h14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5z"/></svg>'
+}
+
 if (DOWNLOADS_OPEN) {
   // o botão principal segue o sistema de quem visita
   const ua = navigator.userAgent
@@ -52,6 +59,10 @@ if (DOWNLOADS_OPEN) {
   document.querySelectorAll('[data-download="auto"]').forEach((a) => {
     a.dataset.download = mine
     a.textContent = L.dl[mine]
+  })
+  document.querySelectorAll('[data-download]').forEach((a) => {
+    const icon = OS_ICON[a.dataset.download]
+    if (icon && !a.querySelector('.os-ico')) a.insertAdjacentHTML('afterbegin', icon)
   })
   ;(async () => {
     try {

@@ -400,3 +400,16 @@ html:not(.js) .tabs [role='tab'][aria-selected='true'] { background: var(--surfa
   .nav-end { gap: 12px; }
   .brand-word { font-size: 21px; }
 }
+
+/* ícone do sistema nos botões de download */
+[data-download] {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.os-ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+}
